@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.14.0](https://github.com/ocavue/utils/compare/v1.13.0...v1.14.0) (2026-12-19)
+
+
+### Features
+
+* pass the key to the `DefaultMap` factory ([#128](https://github.com/ocavue/utils/issues/128)) ([f938e62](https://github.com/ocavue/utils/commit/f938e62696f9fb65820acaf2f399dfb3fe2fa804))
+
 ## [1.13.0](https://github.com/ocavue/utils/compare/v1.12.0...v1.13.0) (2026-11-26)
 
 
