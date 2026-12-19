@@ -102,6 +102,13 @@ describe('DefaultMap', () => {
     expect(callCount).toBe(2)
   })
 
+  it('passes the missing key to the factory function', () => {
+    const map = new DefaultMap<string, number>((key) => key.length)
+
+    expect(map.get('a')).toBe(1)
+    expect(map.get('abc')).toBe(3)
+  })
+
   it('works with size property', () => {
     const map = new DefaultMap<string, number>(() => 0)
 
@@ -278,6 +285,13 @@ describe('DefaultWeakMap', () => {
 
     map.get(newKey)
     expect(callCount).toBe(1)
+  })
+
+  it('passes the missing key to the factory function', () => {
+    const map = new DefaultWeakMap<{ id: number }, number>((key) => key.id * 2)
+
+    expect(map.get({ id: 1 })).toBe(2)
+    expect(map.get({ id: 4 })).toBe(8)
   })
 
   it('works with delete method', () => {

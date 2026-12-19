@@ -3,6 +3,17 @@
  *
  * Similar to Python's [defaultdict](https://docs.python.org/3.13/library/collections.html#collections.defaultdict).
  *
+ * The factory function receives the missing key.
+ *
+ * @example
+ * ```typescript
+ * // Compute a value from its key once
+ * const lengths = new DefaultMap<string, number>((word) => word.length)
+ *
+ * console.log(lengths.get('apple'))  // 5 (computed)
+ * console.log(lengths.get('apple'))  // 5 (stored)
+ * ```
+ *
  * @example
  * ```typescript
  * // Group items by category using arrays
@@ -66,9 +77,12 @@
  * ```
  */
 export class DefaultMap<K, V> extends Map<K, V> {
-  private readonly defaultFactory: () => V
+  private readonly defaultFactory: (key: K) => V
 
-  constructor(defaultFactory: () => V, iterable?: Iterable<readonly [K, V]>) {
+  constructor(
+    defaultFactory: (key: K) => V,
+    iterable?: Iterable<readonly [K, V]>,
+  ) {
     super(iterable)
     this.defaultFactory = defaultFactory
   }
@@ -77,7 +91,7 @@ export class DefaultMap<K, V> extends Map<K, V> {
     if (this.has(key)) {
       return super.get(key)!
     }
-    const value = this.defaultFactory()
+    const value = this.defaultFactory(key)
     this.set(key, value)
     return value
   }
@@ -175,10 +189,10 @@ export class DefaultMap<K, V> extends Map<K, V> {
  * ```
  */
 export class DefaultWeakMap<K extends WeakKey, V> extends WeakMap<K, V> {
-  private readonly defaultFactory: () => V
+  private readonly defaultFactory: (key: K) => V
 
   constructor(
-    defaultFactory: () => V,
+    defaultFactory: (key: K) => V,
     iterable?: Iterable<readonly [K, V]> | null,
   ) {
     super(iterable)
@@ -189,7 +203,7 @@ export class DefaultWeakMap<K extends WeakKey, V> extends WeakMap<K, V> {
     if (this.has(key)) {
       return super.get(key)!
     }
-    const value = this.defaultFactory()
+    const value = this.defaultFactory(key)
     this.set(key, value)
     return value
   }
